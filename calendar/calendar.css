@@ -133,6 +133,35 @@ h3 { font-size: 16px; margin: 22px 0 14px; }
 #days .face { transform: scale(.7); flex: none; margin: -6px 0; }
 textarea, #add { border-radius: 12px; border: 1px solid var(--line); background: #faf9fd; }
 textarea { display: block; width: 100%; margin-top: 14px; padding: 12px; resize: vertical; }
+.photo-bar { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+#choose-photo {
+  flex: none;
+  color: var(--purple);
+  background: var(--soft);
+  padding: 7px 12px;
+  font-size: 14px;
+}
+#choose-photo:disabled { opacity: .65; cursor: wait; }
+#photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+#photos:not(:empty) { margin-top: 12px; }
+#photos div { position: relative; }
+#photos div > button:first-child { display: block; width: 100%; }
+#photos img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+#viewer { position: fixed; padding: 0; border: 0; border-radius: 14px; }
+#viewer::backdrop { background: #181127bd; }
+#viewer img { display: block; max-width: 90vw; max-height: 85vh; }
+#photos .remove-photo, #viewer button {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: white;
+  background: #181127b8;
+  font-size: 20px;
+  line-height: 1;
+}
 #add { padding: 5px 5px 5px 12px; }
 #title { flex: 1; min-width: 0; border: none; background: transparent; }
 #add button { background: var(--purple); color: white; }
