@@ -170,4 +170,24 @@ byId("add").onsubmit = event => {
   update();
   input.focus();
 };
+
+// Refresh cached days when another tab saves, keeping any unsaved local edits.
+window.addEventListener("storage", event => {
+  if (event.storageArea !== localStorage) return;
+  if (event.key === null) {
+    for (const key of cache.keys()) {
+      if (!unsaved.has(key)) cache.delete(key);
+    }
+  } else {
+    if (!event.key.startsWith("diary:")) return;
+    const key = event.key.slice("diary:".length);
+    if (unsaved.has(key) || !cache.delete(key)) return;
+  }
+  if (event.key === null || event.key === "diary:" + dateKey(selected)) {
+    render();
+  } else {
+    drawMonth();
+  }
+});
+
 render();
