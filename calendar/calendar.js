@@ -80,7 +80,10 @@ function drawMonth() {
       info.push(pending ? pending + " 项待办" : "全部完成");
     }
     button.setAttribute("aria-label", info.join("，"));
-    button.onclick = () => selectDate(date);
+    button.onclick = () => {
+      selectDate(date);
+      grid.querySelector('[aria-pressed="true"]').focus();
+    };
     grid.append(button);
   }
 }
@@ -99,6 +102,7 @@ function renderTasks() {
     check.onchange = () => {
       task.done = check.checked;
       update();
+      list.children[index].querySelector("input").focus();
     };
     label.append(check, task.title);
     const remove = document.createElement("button");
