@@ -137,6 +137,7 @@ function selectDate(date) {
   selected = date;
   byId("title").value = "";
   render();
+  showPhotos(dateKey(selected));
 }
 
 function moveMonth(delta) {
@@ -195,3 +196,4 @@ window.addEventListener("storage", event => {
 });
 
 render();
+showPhotos(dateKey(selected));

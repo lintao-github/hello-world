@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>日子里 · 心情日历</title>
   <link rel="stylesheet" href="calendar.css">
+  <script defer src="photos.js"></script>
   <script defer src="calendar.js"></script>
 </head>
 <body>
@@ -32,6 +33,16 @@
       <h3>当天心情</h3>
       <div id="moods"></div>
       <textarea id="note" rows="2" aria-label="心情随笔" placeholder="写下这一天的感受…" maxlength="2000"></textarea>
+      <div class="photo-bar">
+        <button id="choose-photo" type="button">＋ 添加图片</button>
+        <input hidden type="file" id="photo-files" multiple accept="image/*">
+        <small id="photo-status" role="status"></small>
+      </div>
+      <div id="photos"></div>
+      <dialog id="viewer" aria-label="心情图片预览">
+        <form method="dialog"><button aria-label="关闭预览">×</button></form>
+        <img alt="当天的心情图片">
+      </dialog>
       <h3>待办事项 <small id="count"></small></h3>
       <form id="add">
         <input id="title" placeholder="添加待办事项" aria-label="新待办事项" maxlength="200" required>
