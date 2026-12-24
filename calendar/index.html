@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>日子里 · 心情日历</title>
+  <link rel="stylesheet" href="calendar.css">
+  <script defer src="calendar.js"></script>
+</head>
+<body>
+  <header>
+    <h1><i aria-hidden="true"></i>日子里</h1>
+    <span role="status" id="status">记录保存在当前浏览器</span>
+  </header>
+  <main>
+    <section aria-label="月历">
+      <nav>
+        <h2 id="month"></h2>
+        <button id="today">今天</button>
+        <button id="prev" aria-label="上个月">‹</button>
+        <button id="next" aria-label="下个月">›</button>
+      </nav>
+      <div class="week">
+        <span>一</span><span>二</span><span>三</span><span>四</span>
+        <span>五</span><span>六</span><span>日</span>
+      </div>
+      <div id="days"></div>
+      <footer><span>有待办</span><span>全部完成</span></footer>
+    </section>
+    <aside>
+      <h2 id="date" aria-live="polite"></h2>
+      <h3>当天心情</h3>
+      <div id="moods"></div>
+      <textarea id="note" rows="2" aria-label="心情随笔" placeholder="写下这一天的感受…" maxlength="2000"></textarea>
+      <h3>待办事项 <small id="count"></small></h3>
+      <form id="add">
+        <input id="title" placeholder="添加待办事项" aria-label="新待办事项" maxlength="200" required>
+        <button aria-label="添加待办事项">+</button>
+      </form>
+      <ul id="tasks"></ul>
+    </aside>
+  </main>
+</body>
+</html>
